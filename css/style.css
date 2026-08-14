@@ -1,0 +1,13 @@
+@font-face {
+    font-family: ravenna;
+    src: url(./fonts/ravenna-serial-xbold.ttf);
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    text-decoration: none;
+    outline: none;
+    border: none;
+}
+
