@@ -1,13 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
 @font-face {
     font-family: ravenna;
-    src: url(./fonts/ravenna-serial-xbold.ttf);
+    src: url(../assets/fonts/ravenna-serial-xbold.ttf);
 }
 
+/* ROOT */
 * {
     padding: 0;
     margin: 0;
     text-decoration: none;
     outline: none;
     border: none;
+    box-sizing: border-box;
+    font-family: "Google Sans", sans-serif;
+    font-optical-sizing: auto;
 }
 
+:root {
+    --color-text-btn-hollow: rgba(0, 0, 0, 0.774);
+    --color-background-btn-solid: rgb(44, 197, 102);
+    --color-default-dark: #2c2c2c;
+    --time-transition-btn: 0.2s;
+}
+
+::selection {
+    background-color: rgba(0, 0, 0, 0.658);
+    color: white;
+}
+
+.btn-hollow {
+    height: 60px;
+    width: auto;
+    padding-left: 32px;
+    padding-right: 32px;
+    background-color: transparent;
+    border-radius: 1000px;
+    border-style: solid;
+    border-color: rgba(7, 7, 7, 0.164);
+    border-width: 1px;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--color-text-btn-hollow);
+    transition: var(--time-transition-btn);
+    /* On Hover */
+    &:hover {
+        background-color: black;
+        border-color: black;
+        color: white;
+    }
+}
+
+.btn-hollow--circle {
+    height: 60px;
+    width: 60px;
+    background-color: transparent;
+    border-radius: 1000px;
+    border-style: solid;
+    border-color: rgba(7, 7, 7, 0.164);
+    border-width: 1px;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--color-default-dark);
+    transition: var(--time-transition-btn);
+    /* On Hover */
+    &:hover {
+        background-color: black;
+        border-color: black;
+        color: white;
+    }
+}
+
+.btn-solid {
+    height: 60px;
+    width: auto;
+    padding-left: 32px;
+    padding-right: 32px;
+    background-color: rgb(44, 197, 102);
+    border-radius: 1000px;
+    border-style: solid;
+    border-color: rgb(44, 197, 102);
+    border-width: 1px;
+    font-size: 15px;
+    font-weight: 400;
+    color: white;
+    transition: var(--time-transition-btn);
+    /* On Hover */
+    &:hover {
+        background-color: transparent;
+        color: var(--color-background-btn-solid);
+        border-color: var(--color-background-btn-solid);
+    }
+}
+
+@keyframes phasein {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes scrollup {
+    from {
+        opacity: 0;
+        transform: translateY(80px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Page */
+body {
+    background: linear-gradient(180deg,rgba(255, 255, 255, 1) 0%, rgba(244, 230, 204, 1) 100%);
+    height: 100%;
+}
+
+header {
+    display: flex;
+    width: 100%;
+    height: 100px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 50px;
+    font-size: 15px;
+    background-color: transparent;
+    color: var(--color-default-dark);
+    animation: phasein .4s ease-in-out forwards;
+
+    /* Logo */
+    .logobox {
+        display: flex;
+        gap: 5px;
+        justify-content: center;
+        align-items: center;
+        .logo {
+            font-size: 30px;
+        }
+    }
+
+    /* Links */
+    .links-div {
+        display: flex;
+        gap: 88px;
+        .link {
+            font-weight: 450;
+            font-size: 15px;
+            color: #545351;
+            transition: .1s;
+            &:hover {
+                color: black;
+            }
+        }
+    }
+
+    /* Right Nav */
+    .rightnav-div {
+        display: flex;
+        gap: 10px;
+        #header-main-btn:hover {
+            background-color: var(--color-background-btn-solid) !important;
+            border-color: var(--color-background-btn-solid) !important;
+        }
+    }
+}
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    margin-top: 70px;
+    align-items: center;
+
+    /* Paragraph */
+    .paragraph {
+        font-family: ravenna, sans-serif;
+        font-size: 200px;
+        color: var(--color-default-dark);
+        align-self: center;
+        justify-content: center;
+        text-align: center;
+        animation: scrollup .7s ease-in-out forwards;
+
+        /* Image */
+        .image {
+            width: 400px;
+            height: auto;
+            border-radius: 140px;
+            margin-bottom: -40px;
+        }
+    }
+
+    /* Buttons */
+    .buttons-div {
+        display: flex;
+        gap: 25px;
+        margin-top: 40px;
+    }
+}
