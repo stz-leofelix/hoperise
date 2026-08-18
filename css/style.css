@@ -62,7 +62,6 @@
     font-weight: 400;
     color: var(--color-default-dark);
     transition: var(--time-transition-btn);
-    /* On Hover */
     &:hover {
         background-color: black;
         border-color: black;
@@ -84,11 +83,27 @@
     font-weight: 400;
     color: white;
     transition: var(--time-transition-btn);
-    /* On Hover */
     &:hover {
         background-color: transparent;
         color: var(--color-background-btn-solid);
         border-color: var(--color-background-btn-solid);
+    }
+}
+
+.btn-text--saperated {
+    color: var(--color-default-dark);
+    &:hover {
+        color: black;
+        border-color: black;
+        .btn-hollow--circle {
+            background-color: black;
+            color: white;
+        }
+    }   
+    .btn-hollow--circle {
+        font-size: 20px;
+        margin-left: 12px;
+        margin-right: 12px;
     }
 }
 
@@ -115,7 +130,7 @@
 /* Page */
 body {
     background: linear-gradient(180deg,rgba(255, 255, 255, 1) 0%, rgba(244, 230, 204, 1) 100%);
-    height: 100%;
+    height: 100vh;
 }
 
 header {
@@ -170,7 +185,6 @@ header {
 .hero {
     display: flex;
     flex-direction: column;
-    height: 100vh;
     margin-top: 70px;
     align-items: center;
 
